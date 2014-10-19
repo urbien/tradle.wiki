@@ -8,6 +8,6 @@ Process starts with a transaction's hash code stored on blockchain.
 
 `locker = encrypt(hash, sharedSecret)`
 
-`keeper?key=locker&value=encrypt(transactionLocation, sharedSecret)`
+REST request: `keeper?key=locker&value=encrypt(transactionLocation, sharedSecret)`
 
 P.S. sharedSecret is derived from public and private keys of Bob and Alice using ECC Math, ECC_ADD(AlicePrivateKey, BobPublicKey) = ECC_ADD(BobPrivateKey, alicePublicKey)
