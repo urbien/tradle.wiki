@@ -1,0 +1,1 @@
+How transactions are kept in the public space yet fully secure?
