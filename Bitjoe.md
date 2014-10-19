@@ -4,10 +4,8 @@ suppose Alice knows transactionLocation and wants to give it to Bob.
 Alice creates a locker where she puts transactionLocation.This locker is only known to Alice and Bob.
 Process starts with a transaction's hash code stored on blockchain.
 
-`sharedSecret = ECC_ADD(AlicePrivateKey, BobPublicKey)
-
-locker = encrypt(hash, sharedSecret)
-
-keeper?key=locker&value=encrypt(transactionLocation, sharedSecret)`
+`sharedSecret = ECC_ADD(AlicePrivateKey, BobPublicKey)`
+`locker = encrypt(hash, sharedSecret)`
+`keeper?key=locker&value=encrypt(transactionLocation, sharedSecret)`
 
 P.S. sharedSecret is derived from public and private keys of Bob and Alice using ECC Math, ECC_ADD(AlicePrivateKey, BobPublicKey) = ECC_ADD(BobPrivateKey, alicePublicKey)
