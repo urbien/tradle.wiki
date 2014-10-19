@@ -1,8 +1,8 @@
-This is starting point for a set of wiki pages that hopefully will form soon by the tradle community
+This is a starting point for a set of wiki pages that hopefully will be written soon by the tradle community. 
 
 We're structuring tradle as a number of open source repositories. 
 
-# Component so far are
+# Tradle component:
 1. http://github.com/urbien/bitjoe
 2. http://github.com/urbien/bitkeeper  
 3. We will later use our mobile web client framework http://github.com/urbien/urbini for a nice UI.
