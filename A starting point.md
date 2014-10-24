@@ -3,7 +3,7 @@ This is a starting point for a set of wiki pages that hopefully will be written 
 We're structuring tradle as a number of open source repositories: 
 
 1. http://github.com/urbien/bitjoe, see also [bitjoe wiki](https://github.com/urbien/tradle/wiki/Bitjoe)
-2. http://github.com/urbien/bitkeeper, see also [bitkeeper wiki](https://github.com/urbien/tradle/wiki/Keeperchain)
+2. http://github.com/urbien/bitkeeper, see also [bitkeeper wiki](https://github.com/urbien/tradle/wiki/Bitkeeper)
 3. We will later use our mobile web client framework http://github.com/urbien/urbini for a nice UI.
 4. Once we lay out the trust-less business transactions network, we will be able to plug in the code for distributed business networks, which we developed for our previous startup, and for which Tradle owns all the IP. 
 
