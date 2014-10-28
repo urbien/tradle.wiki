@@ -1,17 +1,48 @@
 ## Brief bitjoe algo description:
 
-suppose Alice knows transactionLocation and wants to give it to Bob. 
-Alice creates a locker where she puts transactionLocation. This locker is only known to Alice and Bob.
-Process starts with a transaction's hash stored on blockchain.
+Goal: 
 
-`sharedSecret = ECC_ADD(AlicePrivateKey, BobPublicKey)`
+	1. encrypt and store file F in an untrusted DHT
+	2. enable an arbitrary number of parties to find and decrypt F
+	3. enable the addition of privy parties at any point in the future
+	4. enable validation that F's contents haven't changed
 
-`locker = encrypt(hash, sharedSecret)`
+Sketches of two variants are presented. 
 
-`contents = encrypt(transactionLocation, sharedSecret)`
+Notes:
 
-REST request: `keeper?key={locker}&value={contents}`
+	1. H as used below refers to a secure cryptographic hash function, assume SHA256 for now
+	2. Though the DHT can associate any key to any value, we always use key = H(value)
 
-This arrangement with dereferencing via a locker allows to add more participants to a transaction later on. Suppose you need to add access to your accountant, a guarantor, a mediator, etc.
+1. With an intermediate file
 
-P.S. sharedSecret is derived from public and private keys of Bob and Alice using ECC Math, ECC_ADD(AlicePrivateKey, BobPublicKey) = ECC_ADD(BobPrivateKey, AlicePublicKey)
+	For Alice to share a file F (order/contract/will/etc.) with Bob:
+
+	1. Alice encrypts F with symmetric key S, computes L = H(F<sub>ciphertext</sub>), puts (L, F<sub>ciphertext</sub>) into DHT
+	2. Alice creates intermediate file I containing S and L encrypted with Alice and Bob's shared secret K: K = A * b = B * a. A and B are Alice and Bob's public keys, respectively.
+	3. Alice computes E = encrypt(H(I), K), puts E in the blockchain and (H(I), I) into DHT.
+	4. Bob takes E from the blockchain, decrypts with K to get H(I), locates I and decrypts contents (S and L) with K.
+	5. Bob finds F<sub>ciphertext</sub> at location L in the DHT, verifies that L = H(F<sub>ciphertext</sub>) and decrypts with S.
+
+	To give a new party Carol access, Bob can create a new file J analagous to I, but with shared key K = B * c = C * b.
+
+	(May be vulnerable to timing attacks - if timing of placement of I and F into storage can be used to associate them together, it negates any location obfuscation benefits)
+
+
+2. Without an intermediate file:
+
+	For A to share a file F (order/contract/will/etc.) with any number of parties:
+
+	Source: https://bitcointalk.org/index.php?topic=196378.msg2531456#msg2531456
+
+	1. Generate unique EC key pair (S, s)
+	2. Derive symmetric encryption key from S, encrypt F with it. 
+	3. Compute L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Store the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
+	4. Distribute "clues" K1, K2,..., Kn to recipients with public keys R1, R2,..., Rn, where K1 = R1 * s, K2 = R2 * s, etc.
+	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" Ki: S = r<sub>i</sub>^(-1) * Ki.
+	6. Recipients use S to decrypt M, obtaining the location of F, then use S again to decrypt F.
+	
+	Giving a new party access works exactly the same way as giving access to the initial parties. The location of the encrypted file F is not hidden.
+
+Both schemes can be bolstered with the anonymity techniques described in Timo Hanke and Ilja Gerhardt's paper [Homomorphic Payment Addresses and the Pay-to-Contract Protocol
+](http://arxiv.org/pdf/1212.3257v1.pdf) to obfuscate the broadcast of the encrypted file hash on the blockchain and protect the anonymity of the parties sharing F.
