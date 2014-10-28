@@ -38,8 +38,8 @@ Notes:
 	1. Generate unique EC key pair (S, s)
 	2. Derive symmetric encryption key from S, encrypt F with it. 
 	3. Compute L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Store the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
-	4. Distribute "clues" K1, K2,..., Kn to recipients with public keys R1, R2,..., Rn, where K1 = R1 * s, K2 = R2 * s, etc.
-	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" Ki: S = r<sub>i</sub>^(-1) * Ki.
+	4. Distribute "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
+	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub>^(-1) * K<sub>i</sub>.
 	6. Recipients use S to decrypt M, obtaining the location of F, then use S again to decrypt F.
 	
 	Giving a new party access works exactly the same way as giving access to the initial parties. The location of the encrypted file F is not hidden.
