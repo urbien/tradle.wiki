@@ -31,18 +31,18 @@ Notes:
 
 2. Without an intermediate file:
 
-	For A to share a file F (order/contract/will/etc.) with any number of parties:
+	For Alice to share a file F (order/contract/will/etc.) with any number of parties:
 
 	Source: https://bitcointalk.org/index.php?topic=196378.msg2531456#msg2531456
 
-	1. Generate unique EC key pair (S, s)
-	2. Derive symmetric encryption key from S, encrypt F with it. 
-	3. Compute L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Store the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
-	4. Distribute "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
+	1. Alice generates unique EC key pair (S, s)
+	2. Alice derives symmetric encryption key from S, encrypts F with it. 
+	3. Alice computes L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Alice stores the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
+	4. Alice distributes "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
 	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub>^(-1) * K<sub>i</sub>.
 	6. Recipients use S to decrypt M, obtaining the location of F, then use S again to decrypt F.
 	
-	Giving a new party access works exactly the same way as giving access to the initial parties. The location of the encrypted file F is not hidden.
+	Giving a new party access works exactly the same way as giving access to the initial parties.
 
 Both schemes can be bolstered with the anonymity techniques described in Timo Hanke and Ilja Gerhardt's paper [Homomorphic Payment Addresses and the Pay-to-Contract Protocol
 ](http://arxiv.org/pdf/1212.3257v1.pdf) to obfuscate the broadcast of the encrypted file hash on the blockchain and protect the anonymity of the parties sharing F.
