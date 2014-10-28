@@ -13,6 +13,7 @@ Notes:
 
 	1. H as used below refers to a secure cryptographic hash function, assume SHA256 for now
 	2. Though the DHT can associate any key to any value, we always use key = H(value)
+	3. Read encrypt(A, K) as "encrypt A with key K"
 
 1. With an intermediate file
 
@@ -40,7 +41,7 @@ Notes:
 	3. Alice computes L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Alice stores the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
 	4. Alice distributes "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
 	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub><sup>-1</sup> * K<sub>i</sub>.
-	6. Recipients use S to derive symmetric encryption key that decrypts M, obtaining the location of F, then use S again to decrypt F.
+	6. Recipients use S to derive the symmetric encryption key that decrypts M, obtaining the location of F, then decrypts F with same symmetric key.
 	
 	Giving a new party access works exactly the same way as giving access to the initial parties.
 
