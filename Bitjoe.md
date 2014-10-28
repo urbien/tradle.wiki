@@ -36,12 +36,12 @@ Notes:
 
 	Source: https://bitcointalk.org/index.php?topic=196378.msg2531456#msg2531456
 
-	1. Alice generates unique EC key pair (S, s)
-	2. Alice derives symmetric encryption key from S, encrypts F with it. 
-	3. Alice computes L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Alice stores the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
+	1. Alice generates unique EC key pair (S, s), derives symmetric key X from S.
+	2. Alice encrypts F with X, computes L = H(F<sub>ciphertext</sub>), stores the pair (L, F<sub>ciphertext</sub>) in the DHT.
+	3. Alice computes M = encrypt(L, X) and stores M in the blockchain.
 	4. Alice distributes "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
-	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub><sup>-1</sup> * K<sub>i</sub>.
-	6. Recipients use S to derive the symmetric encryption key that decrypts M, obtaining the location of F, then decrypt F with the same symmetric key.
+	5. Each recipient i derives S (and from S derives X) using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub><sup>-1</sup> * K<sub>i</sub>.
+	6. Recipients decrypt M with X, obtaining the location of F, then decrypt F with X.
 	
 	Giving a new party access works exactly the same way as giving access to the initial parties.
 
