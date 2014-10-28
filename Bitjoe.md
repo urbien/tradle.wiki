@@ -39,7 +39,7 @@ Notes:
 	2. Alice derives symmetric encryption key from S, encrypts F with it. 
 	3. Alice computes L = H(F<sub>ciphertext</sub>) and M = encrypt(L, S). Alice stores the pair (L, F<sub>ciphertext</sub>) in the untrusted DHT, and M in the blockchain.
 	4. Alice distributes "clues" K<sub>1</sub>, K<sub>2</sub>,..., Kn to recipients with public keys R<sub>1</sub>, R<sub>2</sub>,..., Rn, where K<sub>1</sub> = R<sub>1</sub> * s, K<sub>2</sub> = R<sub>2</sub> * s, etc.
-	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub>^(-1) * K<sub>i</sub>.
+	5. Each recipient i derives S using his private key r<sub>i</sub> and "clue" K<sub>i</sub>: S = r<sub>i</sub><sup>-1</sup> * K<sub>i</sub>.
 	6. Recipients use S to decrypt M, obtaining the location of F, then use S again to decrypt F.
 	
 	Giving a new party access works exactly the same way as giving access to the initial parties.
