@@ -4,7 +4,7 @@ We're structuring tradle as a number of open source repositories:
 
 1. http://github.com/urbien/bitjoe, see also [bitjoe wiki](https://github.com/urbien/tradle/wiki/Bitjoe)
 2. http://github.com/urbien/bitkeeper, see also [bitkeeper wiki](https://github.com/urbien/tradle/wiki/Bitkeeper)
-3. We will later use our mobile web client framework http://github.com/urbien/urbini for a nice UI.
+3. We plan to use our mobile web client framework http://github.com/urbien/urbini for a nice UI. You can see a [working use case demo that uses Urbini](http://tradle.io/app/Restaurant). We [pre-recorded a video](https://www.youtube.com/watch?v=afSppZiCBAI) for this app to show you how it works.
 4. Once we lay out the trust-less business transactions network, we will be able to plug in the code for distributed business networks, which we developed for our previous startup, and for which Tradle owns all the IP. 
 
 bitjoe is the server that will be run by every business (or by an average Joe), and is a gateway to the Tradle network. It receives a transaction via a RESTful request, and sends this transaction's hash to the bitcoin network and sends the transaction body to the bitkeeper network (in reality transactions are packed into sidechain blocks and only the block hash goes to bitcoin blockchain). We often use the term chain to mean a bitcoin chain extended with this new ability to store any kind of transactions. This chain is shared between businesses and people, which opens up opportunities for new unseen before apps.
