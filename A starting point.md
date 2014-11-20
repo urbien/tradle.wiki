@@ -1,6 +1,14 @@
-This is a starting point for a set of wiki pages that hopefully will be written soon by the tradle community. 
+Not many realize that externalization of transactions is the biggest value of bitcoin. Bitcoin is a first public transaction log. Wouldn't it be cool if we could extend it to be the transaction database log? 
 
-We're structuring tradle as a number of open source repositories: 
+This is what we are doing here. Tradle's mission is to externalize world's non-financial transactions to the blockchain. Why? Because it will allow us to write millions of apps on top of the blockchain, apps that will replace match.com and saleforce.com, and apps that have not been possible before, like a safety net for Craigslist. 
+
+This will help Internet grow into an open commercial network, perhaps it will be called the Tradenet. 
+
+We are building Tradle in the open. We are talking about it on Twitter @tradles and at many meetups. We will soon help organize hackathons around it.
+
+Tradle follows the microservices pattern, popularized by the Netflix: small focused components running as separate processes. Each can be easily rewritten in your favorite language and replaced, as long as it implements the same wire protocol (in fact java-based bitkeeper, will soon have an alternative based on bittorrent-dht on node.js)
+
+Each component has its own repository: 
 
 1. http://github.com/urbien/bitjoe, see also [bitjoe wiki](https://github.com/urbien/tradle/wiki/Bitjoe)
 2. http://github.com/urbien/bitkeeper, see also [bitkeeper wiki](https://github.com/urbien/tradle/wiki/Bitkeeper)
