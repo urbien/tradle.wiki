@@ -1,1 +1,1 @@
-we moved to https://github.com/tradle/wiki
+we moved to https://github.com/tradle/about/wiki
